@@ -1,0 +1,191 @@
+id,question,expected,got,status,sql
+1,What was total revenue in September 2026 in lakh?,70.1,70.1,PASS,"SELECT 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS total_revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) = '2026-09';"
+2,What was total revenue in August 2026 in lakh?,86.7,86.7,PASS,"SELECT ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) = '2026-08'"
+3,Which region had the highest revenue in September 2026?,West,West 21.0,PASS,"SELECT 
+  o.region AS region,
+  ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) = '2026-09'
+GROUP BY o.region
+ORDER BY revenue_lakh DESC
+LIMIT 100"
+4,Which channel had the highest revenue in 2026?,Paid Search,Paid Search 224.8,PASS,"SELECT 
+    t1.channel,
+    ROUND(SUM(t1.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders AS t1
+WHERE substr(t1.order_date, 1, 4) = '2026'
+GROUP BY t1.channel
+ORDER BY revenue_lakh DESC
+LIMIT 100;"
+5,How many stockout days were there in September 2026 for South Electronics?,11,11,PASS,"SELECT SUM(stockout_flag) AS total_stockouts
+FROM stock_status
+WHERE region = 'South'
+  AND category = 'Electronics'
+  AND substr(date, 1, 7) = '2026-09';"
+6,How many orders were there in September 2026?,1953,1953,PASS,"SELECT COUNT(order_id) AS order_count FROM orders WHERE substr(order_date, 1, 7) = '2026-09' LIMIT 100;"
+7,Which product category had the highest revenue in 2026?,Electronics,Electronics 334.1,PASS,"SELECT 
+    p.category, 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+WHERE substr(o.order_date, 1, 4) = '2026'
+GROUP BY p.category
+ORDER BY revenue_lakh DESC
+LIMIT 100;"
+8,What was the Paid Search marketing spend in September 2026 in rupees?,360000,360000,PASS,"SELECT spend_inr AS spend_inr
+FROM marketing_spend
+WHERE month = '2026-09' AND channel = 'Paid Search'
+LIMIT 100"
+9,How many orders were placed in August 2026?,2303,2303,PASS,SELECT COUNT(order_id) AS order_count FROM orders WHERE order_date LIKE '2026-08%' LIMIT 100
+10,Which region had the lowest revenue in September 2026?,East,East 11.3,PASS,"SELECT 
+  o.region AS region,
+  ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) = '2026-09'
+GROUP BY o.region
+ORDER BY revenue_lakh ASC
+LIMIT 100;"
+11,How many total units were sold in September 2026?,2662,2662,PASS,"SELECT SUM(o.units) AS total_units FROM orders o WHERE substr(o.order_date, 1, 7) = '2026-09'"
+12,What was revenue from New customers in September 2026 in lakh?,30.8,30.8,PASS,"SELECT 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) = '2026-09'
+  AND o.customer_type = 'New'"
+13,What was revenue from Returning customers in September 2026 in lakh?,39.3,39.3,PASS,"SELECT ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE o.customer_type = 'Returning'
+  AND substr(o.order_date, 1, 7) = '2026-09'"
+14,Which product category had the highest revenue in September 2026?,Electronics,Electronics 30.1,PASS,"SELECT p.category AS category, ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh FROM orders o JOIN products p ON o.product_id = p.product_id WHERE substr(o.order_date, 1, 7) = '2026-09' GROUP BY p.category ORDER BY revenue_lakh DESC LIMIT 100"
+15,Which product category had the lowest revenue in September 2026?,Fashion,Fashion 19.8,PASS,"SELECT p.category, ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh FROM orders o JOIN products p ON o.product_id = p.product_id WHERE substr(o.order_date, 1, 7) = '2026-09' GROUP BY p.category ORDER BY revenue_lakh ASC LIMIT 100;"
+16,What was the Email marketing spend in August 2026 in rupees?,101229,101229,PASS,"SELECT spend_inr AS spend_inr
+FROM marketing_spend
+WHERE month = '2026-08' AND channel = 'Email'
+ORDER BY spend_inr DESC
+LIMIT 100"
+17,What was Social channel revenue in September 2026 in lakh?,14.2,14.2,PASS,"SELECT 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE SUBSTR(o.order_date, 1, 7) = '2026-09'
+  AND o.channel = 'Social'"
+18,What was Organic channel revenue in August 2026 in lakh?,27.5,27.5,PASS,"SELECT 
+    ROUND(SUM(t1.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders AS t1
+WHERE t1.channel = 'Organic' 
+  AND substr(t1.order_date, 1, 7) = '2026-08';"
+19,What was Electronics revenue in the South region in September 2026 in lakh?,6.9,6.9,PASS,"SELECT round(sum(t1.revenue_inr) / 100000.0, 1) AS revenue_lakh 
+FROM orders t1 
+JOIN products t2 ON t1.product_id = t2.product_id 
+WHERE t2.category = 'Electronics' 
+  AND t1.region = 'South' 
+  AND substr(t1.order_date, 1, 7) = '2026-09'"
+20,How many stockout days in total (all regions and categories) were there in September 2026?,11,11,PASS,"SELECT SUM(stockout_flag) AS total_stockout_days
+FROM stock_status
+WHERE date LIKE '2026-09%'
+LIMIT 100"
+21,How many orders came from Returning customers in September 2026?,1063,1063,PASS,"SELECT count(order_id) AS total_orders
+FROM orders
+WHERE customer_type = 'Returning'
+  AND substr(order_date, 1, 7) = '2026-09';"
+22,Which product (product name) had the highest revenue in September 2026?,Smartphone X,Smartphone X 17.6,PASS,"SELECT 
+    t1.product_name,
+    ROUND(SUM(t2.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM products AS t1
+JOIN orders AS t2 ON t1.product_id = t2.product_id
+WHERE substr(t2.order_date, 1, 7) = '2026-09'
+GROUP BY t1.product_id, t1.product_name
+ORDER BY revenue_lakh DESC
+LIMIT 100;"
+23,What was total revenue in calendar year 2025 in lakh?,899.9,899.9,PASS,"SELECT 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS total_revenue_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 4) = '2025'"
+24,How many orders were there in 2026 in total?,19083,19083,PASS,"SELECT count(*) AS total_orders
+FROM orders
+WHERE substr(order_date, 1, 4) = '2026';"
+25,Which month in 2026 had the highest revenue?,2026-06,2026-06 87.1,PASS,"SELECT 
+    substr(o.order_date, 1, 7) AS month, 
+    ROUND(SUM(o.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders o
+WHERE o.order_date LIKE '2026-%'
+GROUP BY month
+ORDER BY revenue_lakh DESC
+LIMIT 1"
+26,By how many lakh did total revenue fall from August 2026 to September 2026?,16.6,16.6,PASS,"SELECT 
+    ROUND((SUM(CASE WHEN substr(o.order_date, 1, 7) = '2026-08' THEN o.revenue_inr ELSE 0 END) - 
+           SUM(CASE WHEN substr(o.order_date, 1, 7) = '2026-09' THEN o.revenue_inr ELSE 0 END)) / 100000.0, 1) AS revenue_fall_lakh
+FROM orders o
+WHERE substr(o.order_date, 1, 7) IN ('2026-08', '2026-09')"
+27,Which region had the biggest revenue drop from August 2026 to September 2026?,South,South 10.0,PASS,"SELECT 
+    t1.region,
+    ROUND((t1.rev_aug - t2.rev_sep) / 100000.0, 1) AS revenue_drop_lakh
+FROM (
+    SELECT region, SUM(revenue_inr) AS rev_aug
+    FROM orders
+    WHERE order_date >= '2026-08-01' AND order_date <= '2026-08-31'
+    GROUP BY region
+) t1
+JOIN (
+    SELECT region, SUM(revenue_inr) AS rev_sep
+    FROM orders
+    WHERE order_date >= '2026-09-01' AND order_date <= '2026-09-30'
+    GROUP BY region
+) t2 ON t1.region = t2.region
+ORDER BY revenue_drop_lakh DESC
+LIMIT 100;"
+28,What was the total marketing spend across all channels in September 2026 in rupees?,788020,788020,PASS,SELECT SUM(spend_inr) AS total_spend_inr FROM marketing_spend WHERE month = '2026-09' LIMIT 100
+29,How many orders came from the West region in September 2026?,543,543,PASS,"SELECT COUNT(*) AS total_orders
+FROM orders
+WHERE region = 'West'
+  AND substr(order_date, 1, 7) = '2026-09';"
+30,Which channel had the lowest revenue in September 2026?,Email,Email 13.1,PASS,"SELECT t1.channel, ROUND(SUM(t1.revenue_inr) / 100000.0, 1) AS revenue_lakh
+FROM orders AS t1
+WHERE SUBSTR(t1.order_date, 1, 7) = '2026-09'
+GROUP BY t1.channel
+ORDER BY revenue_lakh ASC
+LIMIT 100"
+31,What percentage of September 2026 revenue came from Paid Search? Round to 1 decimal.,27.1,27.1,PASS,"SELECT 
+  ROUND(
+    100.0 * SUM(CASE WHEN o.channel = 'Paid Search' THEN o.revenue_inr ELSE 0 END) / SUM(o.revenue_inr), 
+    1
+  ) AS percentage_paid_search
+FROM orders o
+WHERE SUBSTR(o.order_date, 1, 7) = '2026-09'"
+32,Which category grew the most in revenue from July 2026 to August 2026?,Fashion,Fashion 2.046120000000002,PASS,"SELECT 
+    p.category AS category,
+    SUM(CASE WHEN substr(o.order_date, 1, 7) = '2026-08' THEN o.revenue_inr ELSE 0 END) / 100000.0 - 
+    SUM(CASE WHEN substr(o.order_date, 1, 7) = '2026-07' THEN o.revenue_inr ELSE 0 END) / 100000.0 AS revenue_growth_lakh
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+WHERE substr(o.order_date, 1, 7) IN ('2026-07', '2026-08')
+GROUP BY p.category
+ORDER BY revenue_growth_lakh DESC
+LIMIT 100"
+33,"What was the average revenue per order in September 2026 in rupees, rounded to the nearest rupee?",3588,3588.0,PASS,"SELECT ROUND(AVG(revenue_inr), 0) AS average_revenue_rupees FROM orders WHERE substr(order_date, 1, 7) = '2026-09';"
+34,Which region had the most orders from New customers in September 2026?,West,West 271,PASS,"SELECT 
+    region, 
+    COUNT(order_id) AS order_count
+FROM orders
+WHERE substr(order_date, 1, 7) = '2026-09'
+  AND customer_type = 'New'
+GROUP BY region
+ORDER BY order_count DESC
+LIMIT 100;"
+35,What was last month's total revenue in lakh?,70.1,70.1,PASS,"SELECT ROUND(SUM(revenue_inr) / 100000.0, 1) AS revenue_lakh FROM orders WHERE substr(order_date, 1, 7) = '2026-09' LIMIT 100"
+36,In how many months of 2026 was total revenue above 85 lakh?,2,2,PASS,"SELECT COUNT(*) AS total_months
+FROM (
+    SELECT substr(order_date, 1, 7) AS month_name,
+           ROUND(SUM(revenue_inr) / 100000.0, 1) AS revenue_lakh
+    FROM orders
+    WHERE order_date LIKE '2026-%'
+    GROUP BY substr(order_date, 1, 7)
+    HAVING revenue_lakh > 85
+) AS monthly_revenue
+ORDER BY month_name
+LIMIT 100;"
+37,Which product (product name) sold the most units in 2026?,Cotton T-Shirt,Cotton T-Shirt 4023,PASS,"SELECT p.product_name, SUM(o.units) AS total_units FROM orders o JOIN products p ON o.product_id = p.product_id WHERE substr(o.order_date, 1, 4) = '2026' GROUP BY p.product_id, p.product_name ORDER BY total_units DESC LIMIT 100"
+38,What was Paid Search revenue per rupee of Paid Search spend in September 2026? Round to 2 decimals.,5.28,5.28,PASS,"SELECT ROUND(SUM(o.revenue_inr) * 1.0 / (SELECT SUM(spend_inr) FROM marketing_spend WHERE month = '2026-09' AND channel = 'Paid Search'), 2) AS return_ratio FROM orders o WHERE o.channel = 'Paid Search' AND substr(o.order_date, 1, 7) = '2026-09' LIMIT 100"

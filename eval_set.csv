@@ -1,0 +1,39 @@
+id,question,expected_answer,type
+1,What was total revenue in September 2026 in lakh?,70.1,number
+2,What was total revenue in August 2026 in lakh?,86.7,number
+3,Which region had the highest revenue in September 2026?,West,text
+4,Which channel had the highest revenue in 2026?,Paid Search,text
+5,How many stockout days were there in September 2026 for South Electronics?,11,number
+6,How many orders were there in September 2026?,1953,number
+7,Which product category had the highest revenue in 2026?,Electronics,text
+8,What was the Paid Search marketing spend in September 2026 in rupees?,360000,number
+9,How many orders were placed in August 2026?,2303,number
+10,Which region had the lowest revenue in September 2026?,East,text
+11,How many total units were sold in September 2026?,2662,number
+12,What was revenue from New customers in September 2026 in lakh?,30.8,number
+13,What was revenue from Returning customers in September 2026 in lakh?,39.3,number
+14,Which product category had the highest revenue in September 2026?,Electronics,text
+15,Which product category had the lowest revenue in September 2026?,Fashion,text
+16,What was the Email marketing spend in August 2026 in rupees?,101229,number
+17,What was Social channel revenue in September 2026 in lakh?,14.2,number
+18,What was Organic channel revenue in August 2026 in lakh?,27.5,number
+19,What was Electronics revenue in the South region in September 2026 in lakh?,6.9,number
+20,How many stockout days in total (all regions and categories) were there in September 2026?,11,number
+21,How many orders came from Returning customers in September 2026?,1063,number
+22,Which product (product name) had the highest revenue in September 2026?,Smartphone X,text
+23,What was total revenue in calendar year 2025 in lakh?,899.9,number
+24,How many orders were there in 2026 in total?,19083,number
+25,Which month in 2026 had the highest revenue?,2026-06,text
+26,By how many lakh did total revenue fall from August 2026 to September 2026?,16.6,number
+27,Which region had the biggest revenue drop from August 2026 to September 2026?,South,text
+28,What was the total marketing spend across all channels in September 2026 in rupees?,788020,number
+29,How many orders came from the West region in September 2026?,543,number
+30,Which channel had the lowest revenue in September 2026?,Email,text
+31,What percentage of September 2026 revenue came from Paid Search? Round to 1 decimal.,27.1,number
+32,Which category grew the most in revenue from July 2026 to August 2026?,Fashion,text
+33,"What was the average revenue per order in September 2026 in rupees, rounded to the nearest rupee?",3588,number
+34,Which region had the most orders from New customers in September 2026?,West,text
+35,What was last month's total revenue in lakh?,70.1,number
+36,In how many months of 2026 was total revenue above 85 lakh?,2,number
+37,Which product (product name) sold the most units in 2026?,Cotton T-Shirt,text
+38,What was Paid Search revenue per rupee of Paid Search spend in September 2026? Round to 2 decimals.,5.28,number
